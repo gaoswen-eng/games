@@ -1,0 +1,5 @@
+// keeps the site and the game on the device, so both open without internet
+const V='cabane-67af3eea3c',FILES=["./", "lili/", "manifest.webmanifest", "fonts/zh.woff", "fonts/latin.woff", "img/icon-192.png", "img/castle-1600.webp", "img/chalet-1600.webp", "img/hall-1600.webp", "img/winter-1600.webp", "img/phoenix-1600.webp"];
+self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(async c=>{for(const f of FILES)await c.add(new Request(f,{cache:'no-cache'}))}).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('cabane-')&&n!==V).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;e.respondWith(caches.open(V).then(async c=>{const h=await c.match(e.request,{ignoreSearch:true});if(h)return h;const r=await fetch(e.request);if(r.ok&&r.status===200)c.put(e.request,r.clone());return r}))});
