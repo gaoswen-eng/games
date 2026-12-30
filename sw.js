@@ -1,5 +1,5 @@
 // keeps the hall and the building game on the device from the start; the puzzle game (big) is kept piece by piece while it loads
-const V='cabane-bbbf03a51dd4',P='phenix-0314a6bf7f',FILES=["./", "helene/", "lili/", "manifest.webmanifest", "fonts/zh.woff", "fonts/latin.woff", "img/icon-192.png", "img/castle-1600.webp", "img/meadow-1600.webp", "img/alpine-1600.webp", "img/phoenix-1600.webp"];
+const V='cabane-dca7c89712',P='phenix-ea05fda5e2',FILES=["./", "helene/", "lili/", "manifest.webmanifest", "fonts/zh.woff", "fonts/latin.woff", "img/icon-192.png", "img/castle-1600.webp", "img/meadow-1600.webp", "img/alpine-1600.webp", "img/phoenix-1600.webp"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(async c=>{for(const f of FILES)await c.add(new Request(f,{cache:'no-cache'}))}).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>/^(cabane|phenix)-/.test(n)&&n!==V&&n!==P).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 // The family hall and first two games retain their original cache behavior.
