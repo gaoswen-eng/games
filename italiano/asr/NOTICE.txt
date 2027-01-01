@@ -1,0 +1,8 @@
+Porto Limone • On-device Italian transcription
+vosk-browser 0.0.8 by Ciaran O’Reilly and contributors. Apache License 2.0.
+https://github.com/ccoreilly/vosk-browser
+Vosk API and vosk-model-small-it-0.22 by Alpha Cephei and contributors. Apache License 2.0.
+https://alphacephei.com/vosk/models
+https://github.com/alphacep/vosk-api
+The Italian model is repackaged from ZIP to tar.gz. Model data and JavaScript are unmodified.
+The Apache license is included in LICENSE-2.0.txt.
