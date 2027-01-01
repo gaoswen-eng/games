@@ -12,7 +12,8 @@ async function openSwiss(request){
   return response;
  }catch(error){const saved=await c.match(entry);if(saved)return saved;throw error}
 }
-self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;if(u.pathname==='/swiss/'||u.pathname==='/swiss/index.html'){e.respondWith(openSwiss(e.request));return}if(u.pathname.startsWith('/italiano/asr/'))return;
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;if(u.pathname==='/swiss/'||u.pathname==='/swiss/index.html'){e.respondWith(openSwiss(e.request));return}if(u.pathname.startsWith('/italiano/audio/'))return;
+if(u.pathname.startsWith('/italiano/asr/'))return;
 if(u.pathname==='/'||u.pathname==='/index.html'||u.pathname==='/italiano/'||u.pathname==='/italiano/index.html'){
 const entry=new URL(u.pathname.startsWith('/italiano/')?'./italiano/':'./',self.registration.scope).href;
 e.respondWith((async()=>{const c=await caches.open(V);try{const r=await fetch(e.request,{cache:'no-store'});if(r.ok&&r.status===200)await c.put(entry,r.clone()).catch(()=>{});return r}catch(err){const saved=await c.match(entry);if(saved)return saved;throw err}})());return}
