@@ -8,7 +8,7 @@
 <script>/* a simple door for the family: keeps chance visitors out. Only a computed check value is kept here, never the number itself */
 (()=>{const N=600000,SALT='139530545934ac51efa47ae2ca046774',HASH='90dad9e76fa4b717909af37440a887c56136d565d3df8a6a702b97a5c667eb06',B='../',KEY='cabane:door';
 let open=false;try{open=localStorage.getItem(KEY)===HASH}catch(e){}
-if(open||/MicroMessenger/i.test(navigator.userAgent))return;
+if(open)return;
 const T={zh:['请输入家里的密码','再试一次','休息一下，马上就好','擦掉','数字'],fr:['Le code de la maison','Essaie encore une fois','Une petite pause…','Effacer','chiffres'],en:['The family code','Try once more','A little rest…','Erase','digits']};
 let l='';try{l=JSON.parse(localStorage.getItem('petit-monde:lang'))}catch(e){}if(!T[l])l=(navigator.language||'').slice(0,2);if(!T[l])l='en';
 const d=document.createElement('div');d.id='lk';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
